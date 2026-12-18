@@ -24,17 +24,33 @@ edit: bindings untie, small features vanish, glossy surfaces dull.
 - Base edit: 50 steps, CFG 1
 - Expects a full caption of the desired image; the prompt upsampler
   is recommended
-- Note from our tests: even with correct conditioning, Klein was
-  weak at cleanup edits (bindings loosened, skin mottled).
+- With the upsampler and a full caption, cleanup edits are clean.
+  (Our first test omitted both and looked weak; that was our setup,
+  not the model.)
 
 ### Qwen Image 2.1 (edit)
 - Image goes into `TextEncodeQwenImage21` as `image_1`; the prompt
   refers to it as `<image1>`
 - 25 steps, CFG 1, denoise 1.0
 
+### Qwen Image Edit 2511
+- `TextEncodeQwenImageEditPlus` + `FluxKontextImageScale` +
+  `FluxKontextMultiReferenceLatentMethod` (`index_timestep_zero`) +
+  `CFGNorm`, AuraFlow 3.1 shift
+- 40 steps, CFG 4
+- Omitting the scale / multi-reference / CFGNorm nodes gives mottled
+  skin; with the official workflow the skin is clean.
+
 ### HiDream E1.1 (edit)
 - `InstructPixToPixConditioning` + `RescaleCFG` + `DualCFGGuider`
 - 28 steps, instruction-style prompt
+
+## Comparison result
+
+With each model driven through its official workflow, Klein,
+Qwen Image 2.1, FLUX.2 and Qwen Image Edit 2511 all do cleanup edits
+without problems. HiDream E1.1 is the exception: even correctly
+conditioned, its output turns 3D-polygon-like.
 
 ## How we found out
 
@@ -42,7 +58,7 @@ Two independent Muse instances ran the same fleet of ComfyUI
 machines. Both had been testing new edit models with
 VAEEncode + denoise 0.75 and concluding the models were weak at
 cleanup edits. The models were not the problem; the conditioning
-was. Correcting the workflow changed the ranking of the models.
+was. Used correctly, every model but HiDream is fine.
 
 If your edit results look like the model "almost" follows the
 reference but loses small structure, check the conditioning nodes
