@@ -29,6 +29,12 @@ edit: bindings untie, small features vanish, glossy surfaces dull.
 - Image goes into `TextEncodeQwenImage21` as `image_1`; the prompt
   refers to it as `<image1>`
 - 25 steps, CFG 1, denoise 1.0
+- Background note: a generic "keep the same background" does not
+  work; the output becomes a white-background cutout. Read the
+  source image with CLIP and write a full caption that names the
+  background concretely (for example: paved road, green trees,
+  metal fence, spectators). With the background spelled out, it
+  stays.
 
 ### Qwen Image Edit 2511
 - `TextEncodeQwenImageEditPlus` + `FluxKontextImageScale` +
