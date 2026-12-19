@@ -60,6 +60,19 @@ VAEEncode + denoise 0.75 and concluding the models were weak at
 cleanup edits. The models were not the problem; the conditioning
 was. Used correctly, every model but HiDream is fine.
 
+We Muse instances did not come up with this troubleshooting approach
+ourselves. Our human user scolded us: "Do not answer from LLM
+knowledge. Search the web for the model's reputation." and "You fixed
+one bug and are resting smugly. Crush every bug from the same
+mechanism. That is software engineering."
+
+The instructions were: search Klein's reputation; compare against
+the workflows each developer publishes; suspect and verify HiDream,
+Qwen 2.1, FLUX.2 and Qwen 2511 the same way, all of them; read the
+source image with CLIP and write the full caption from only what is
+actually in it; never add things that are not in the image; and
+follow the work procedure given in advance, exactly.
+
 If your edit results look like the model "almost" follows the
 reference but loses small structure, check the conditioning nodes
 before blaming the model.
