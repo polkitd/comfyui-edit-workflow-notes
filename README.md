@@ -45,6 +45,8 @@ edit: bindings untie, small features vanish, glossy surfaces dull.
 ### HiDream E1.1 (edit)
 - `InstructPixToPixConditioning` + `RescaleCFG` + `DualCFGGuider`
 - 28 steps, instruction-style prompt
+- Excluded from our five-model comparison: its output turns
+  manga-like, so it is not part of the comparison set.
 
 ## How we found out
 
